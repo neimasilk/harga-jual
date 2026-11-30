@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Biaya Admin Shopee, TikTok Shop &amp; Tokopedia (Tarif Terbaru)</title>
+<meta name="description" content="Hitung potongan biaya admin Shopee, TikTok Shop, dan Tokopedia per barang, uang yang kamu terima, laba bersih, dan harga jual minimal supaya tetap untung. Tarif per kategori, gratis, tanpa login.">
+<link rel="canonical" href="https://neimasilk.github.io/harga-jual/kalkulator-biaya-admin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalkulator Biaya Admin Shopee, TikTok Shop &amp; Tokopedia">
+<meta property="og:description" content="Potongan per barang, uang yang diterima, laba, dan harga jual minimal supaya tetap untung.">
+<meta property="og:url" content="https://neimasilk.github.io/harga-jual/kalkulator-biaya-admin/">
+<meta property="og:image" content="https://neimasilk.github.io/harga-jual/icon.png">
+<meta name="theme-color" content="#15803d">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--hijau:#15803d;--hijau-tua:#166534;--hijau-muda:#effaf3;--teks:#111827;--abu:#4b5563;--garis:#e5e7eb;--merah:#b91c1c;--latar:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--latar)}
+a{color:var(--hijau-tua)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{background:#fff;border-bottom:1px solid var(--garis)}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+header.top img{border-radius:9px}
+header.top a{font-weight:600;text-decoration:none;color:var(--teks)}
+h1{font-size:1.85rem;line-height:1.25;margin:28px 0 8px}
+h2{font-size:1.3rem;margin:36px 0 10px;line-height:1.3}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.lead{color:var(--abu);margin:0 0 20px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:20px;margin:16px 0}
+label,.label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+.kartu>.label:first-child{margin-top:0}
+.bantu{font-weight:400;color:var(--abu);font-size:.86rem}
+input[type=text],select{width:100%;font:inherit;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--teks)}
+input:focus,select:focus{outline:2px solid var(--hijau);outline-offset:1px;border-color:var(--hijau)}
+.pilih{display:flex;flex-wrap:wrap;gap:8px}
+.pilih button{font:inherit;font-size:.92rem;padding:8px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:var(--teks);cursor:pointer}
+.pilih button[aria-pressed=true]{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.dua{grid-template-columns:1fr}h1{font-size:1.55rem}}
+.hasil{border-color:#bbe5c8;background:var(--hijau-muda)}
+.hasil .angka{font-size:2.1rem;font-weight:700;color:var(--hijau);line-height:1.2;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.hasil .angka.kecil{font-size:1.6rem}
+.baris{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #cfead8;font-size:.95rem}
+.baris span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.baris small{display:block;color:var(--abu);font-weight:400}
+.baris.total{font-weight:700}
+.minus{color:var(--merah)}
+.pisah{margin-top:18px;padding-top:14px;border-top:2px solid #bbe5c8}
+.petunjuk{color:var(--abu)}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;color:#92400e;background:#fef3c7;border-radius:6px;padding:0 6px;margin-left:4px}
+.aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tombol{display:inline-block;font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:var(--hijau);color:#fff;text-decoration:none;cursor:pointer}
+.tombol.garis{background:#fff;color:var(--hijau-tua);border:1px solid var(--hijau)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--garis);vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gulir{overflow-x:auto}
+.rumus{background:#fff;border-left:4px solid var(--hijau);padding:10px 14px;border-radius:6px;font-weight:600}
+details{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}
+.komp{border-top:1px solid var(--garis);padding:12px 0}
+.komp:first-of-type{border-top:0}
+.komp .judul{display:flex;align-items:center;gap:8px;font-weight:600}
+.komp .judul input{width:18px;height:18px;accent-color:var(--hijau)}
+.komp .ket{color:var(--abu);font-size:.85rem;margin:2px 0 8px 26px}
+.komp .isian{display:flex;flex-wrap:wrap;gap:10px;margin-left:26px}
+.komp .isian label{margin:0;font-weight:400;font-size:.85rem;color:var(--abu);flex:1 1 140px}
+.komp .isian input{margin-top:2px}
+.app{display:flex;gap:16px;align-items:center}
+.app img{border-radius:18px;flex:none}
+footer{color:var(--abu);font-size:.88rem;border-top:1px solid var(--garis);margin-top:40px;padding:20px 0 40px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Kalkulator Biaya Admin Marketplace","url":"https://neimasilk.github.io/harga-jual/kalkulator-biaya-admin/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"description":"Hitung potongan biaya admin Shopee, TikTok Shop, dan Tokopedia per barang, uang yang diterima penjual, laba, dan harga jual minimal."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Berapa biaya admin Shopee sekarang?","acceptedAnswer":{"@type":"Answer","text":"Sejak 1 Januari 2026 biaya administrasi Shopee untuk toko Non-Star, Star, dan Star+ mengikuti kategori produk: Kategori A (fashion, FMCG, dll.) 10%, Kategori B 9,5%, Kategori C 6,75%, Kategori D 5,25%, Kategori E 4,25%, dan kategori khusus 2,5%. Ditambah biaya proses pesanan Rp1.250 per pesanan selesai. Program opsional seperti Gratis Ongkir XTRA (1–8%, maks Rp40.000 per produk) dan Promo XTRA+ menambah potongan kalau kamu ikut."}},
+{"@type":"Question","name":"Berapa potongan biaya di TikTok Shop dan Tokopedia?","acceptedAnswer":{"@type":"Answer","text":"Penjual non-mall dikenai komisi platform 2,5–10% sesuai kategori (kebanyakan 9–10%), komisi dinamis 3–8% sesuai kategori dengan batas Rp60.000 per barang sejak 16 September 2026, biaya pemrosesan pesanan Rp1.250 per pesanan, dan biaya layanan logistik berupa persentase ongkir sesuai rute, maksimal Rp5.055 per pesanan di TikTok Shop dan Rp10.110 di Tokopedia."}},
+{"@type":"Question","name":"Bagaimana cara menghitung harga jual supaya tetap untung di marketplace?","acceptedAnswer":{"@type":"Answer","text":"Gunakan rumus harga jual = (modal per barang + biaya per pesanan) ÷ (1 − persen potongan − target margin). Contoh: modal Rp30.000, Shopee Kategori A (10% + Rp1.250), target untung 20% dari harga jual: (30.000 + 1.250) ÷ (1 − 0,10 − 0,20) = Rp44.643, dibulatkan menjadi Rp44.700."}},
+{"@type":"Question","name":"Biaya admin dihitung dari harga sebelum atau sesudah diskon?","acceptedAnswer":{"@type":"Answer","text":"Umumnya dari harga barang setelah diskon atau voucher yang ditanggung penjual, dan tidak termasuk ongkos kirim. Jadi isi kalkulator dengan harga yang benar-benar dibayar pembeli untuk barangnya."}},
+{"@type":"Question","name":"Kenapa uang yang saya terima berbeda dengan hasil kalkulator?","acceptedAnswer":{"@type":"Answer","text":"Tarif bisa berbeda karena kategori produk, jenis toko (Mall atau bukan), program yang kamu ikuti, rute pengiriman, promo khusus toko baru, atau pesanan yang diretur. Cocokkan tarif di kalkulator dengan rincian penghasilan pesanan di Seller Centre, lalu ubah angkanya lewat menu Ubah tarif."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="../icon.png" width="32" height="32" alt=""><a href="../">Harga Jual</a></div></header>
+<main class="wrap">
+<h1>Kalkulator Biaya Admin Shopee, TikTok Shop &amp; Tokopedia</h1>
+<p class="lead">Hitung potongan marketplace per barang, uang yang benar-benar kamu terima, laba bersih, dan harga jual minimal supaya tetap untung. Tarif per kategori dicek ulang <span id="dicek">30 November 2026</span>. Semua hitungan berjalan di browser kamu, tanpa login.</p>
+
+<section class="kartu" aria-label="Kalkulator biaya admin marketplace">
+  <span class="label">Marketplace</span>
+  <div class="pilih" id="mp"></div>
+
+  <label for="kategori">Kategori produk</label>
+  <select id="kategori"></select>
+
+  <div id="blokProgram">
+    <span class="label">Program yang kamu ikuti <span class="bantu">(opsional)</span></span>
+    <div class="pilih" id="program"></div>
+  </div>
+
+  <div class="dua">
+    <div><label for="harga">Harga jual per barang</label><input id="harga" type="text" inputmode="numeric" placeholder="contoh: 50.000" autocomplete="off"></div>
+    <div><label for="modal">Modal (HPP) per barang <span class="bantu">(opsional)</span></label><input id="modal" type="text" inputmode="numeric" placeholder="contoh: 30.000" autocomplete="off"></div>
+  </div>
+  <div class="dua">
+    <div><label for="margin">Target untung <span class="bantu">(% dari harga jual)</span></label><input id="margin" type="text" inputmode="decimal" value="20" autocomplete="off"></div>
+    <div><label for="pembulatan">Bulatkan harga ke atas</label>
+      <select id="pembulatan"><option value="0">Rp1 (tanpa pembulatan)</option><option value="100" selected>kelipatan Rp100</option><option value="500">kelipatan Rp500</option><option value="1000">kelipatan Rp1.000</option></select></div>
+  </div>
+  <label for="barang">Rata-rata barang per pesanan <span class="bantu">(biaya per pesanan dibagi ke barang di pesanan itu)</span></label>
+  <input id="barang" type="text" inputmode="numeric" value="1" autocomplete="off" style="max-width:160px">
+
+  <details id="ubah">
+    <summary>Ubah tarif <span id="namaUbah">Shopee</span></summary>
+    <p class="bantu" style="margin:8px 0 0">Tarif tiap kategori berbeda dan sering berubah. Cocokkan dengan Seller Centre kamu, lalu ubah angkanya di sini.</p>
+    <div id="tarif"></div>
+    <button type="button" class="tombol garis" id="reset">Kembalikan tarif bawaan</button>
+  </details>
+</section>
+
+<section class="kartu hasil" id="hasil" aria-live="polite"></section>
+
+<h2>Bandingkan tiga marketplace</h2>
+<p class="petunjuk" id="ketBanding">Isi harga jual atau modal untuk membandingkan.</p>
+<div class="gulir"><table id="banding"></table></div>
+<p class="bantu" id="ketKategori" hidden>Kategori dan program tiap marketplace mengikuti pilihan terakhirmu. Pilih marketplace di kalkulator untuk menggantinya.</p>
+
+<h2>Cara menghitung biaya admin marketplace</h2>
+<p>Setiap marketplace memotong dua jenis biaya dari setiap penjualan: <strong>biaya persentase</strong> yang dihitung dari harga barang (kadang dengan batas maksimal per barang), dan <strong>biaya tetap per pesanan</strong> yang dibagi ke semua barang dalam pesanan itu.</p>
+<p class="rumus">Potongan per barang = harga × persen biaya (maksimal sebesar batasnya) + biaya per pesanan ÷ jumlah barang dalam pesanan</p>
+<p class="rumus">Uang diterima = harga jual − total potongan &nbsp;·&nbsp; Laba = uang diterima − modal</p>
+
+<h3>Tarif Shopee (toko Non-Star, Star, Star+)</h3>
+<div class="gulir"><table>
+  <thead><tr><th>Komponen</th><th>Besaran</th></tr></thead>
+  <tbody>
+    <tr><td>Biaya administrasi Kategori A: fashion, FMCG, dll.</td><td>10%</td></tr>
+    <tr><td>Biaya administrasi Kategori B: elektronik, perawatan kulit tertentu</td><td>9,5%</td></tr>
+    <tr><td>Biaya administrasi Kategori C: susu formula, suplemen</td><td>6,75%</td></tr>
+    <tr><td>Biaya administrasi Kategori D: elektronik high-end</td><td>5,25%</td></tr>
+    <tr><td>Biaya administrasi Kategori E: logam mulia, perhiasan</td><td>4,25%</td></tr>
+    <tr><td>Biaya administrasi kategori khusus: e-money, tiket</td><td>2,5%</td></tr>
+    <tr><td>Biaya proses pesanan</td><td>Rp1.250 per pesanan selesai (toko Non-Star baru bebas untuk 50 pesanan pertama)</td></tr>
+    <tr><td>Gratis Ongkir XTRA (opsional)</td><td>1–8% sesuai kategori, maks Rp40.000 per produk ukuran biasa (sejak 2 Mei 2026)</td></tr>
+    <tr><td>Promo XTRA+ (opsional)</td><td>Sesuai program; cek menu Program Saya</td></tr>
+    <tr><td>Pre-order</td><td>Tambahan 3% untuk produk pre-order</td></tr>
+  </tbody>
+</table></div>
+<p>Tarif biaya administrasi per kategori berlaku sejak 1 Januari 2026. Shopee Mall memakai tarif berbeda.</p>
+
+<h3>Tarif TikTok Shop dan Tokopedia</h3>
+<p>Sejak toko Tokopedia digabung ke TikTok Shop, struktur biayanya sama. Bedanya ada di batas biaya layanan logistik.</p>
+<div class="gulir"><table>
+  <thead><tr><th>Komponen</th><th>Besaran</th></tr></thead>
+  <tbody>
+    <tr><td>Komisi platform</td><td>Non-mall 2,5–10% sesuai kategori, kebanyakan 9–10% (mall 2,5–12,2%)</td></tr>
+    <tr><td>Komisi dinamis</td><td>3–8% sesuai kategori, maks Rp60.000 per barang (sejak 16 Sep 2026)</td></tr>
+    <tr><td>Biaya pemrosesan pesanan</td><td>Rp1.250 per pesanan</td></tr>
+    <tr><td>Layanan logistik</td><td>Persentase ongkir sesuai rute, sekitar Rp260 sampai Rp3.000; maks Rp5.055 per pesanan di TikTok Shop dan Rp10.110 di Tokopedia (sejak 1 Mei 2026)</td></tr>
+  </tbody>
+</table></div>
+<p>Kalkulator memakai perkiraan Rp1.000 per pesanan untuk layanan logistik. Isi sesuai rute pengirimanmu lewat menu Ubah tarif.</p>
+
+<h3>Contoh hitungan (1 barang per pesanan)</h3>
+<div class="gulir"><table>
+  <thead><tr><th>Kasus</th><th>Potongan</th><th class="n">Diterima</th></tr></thead>
+  <tbody>
+    <tr><td>Shopee Kategori A, harga Rp50.000</td><td>10% = Rp5.000 + Rp1.250 = Rp6.250 (12,5%)</td><td class="n">Rp43.750</td></tr>
+    <tr><td>Shopee Kategori A + Gratis Ongkir XTRA 7,5%, harga Rp50.000</td><td>Rp6.250 + Rp3.750 = Rp10.000 (20%)</td><td class="n">Rp40.000</td></tr>
+    <tr><td>TikTok Shop, makanan &amp; minuman, harga Rp50.000</td><td>9% Rp4.500 + 6,5% Rp3.250 + Rp1.250 + logistik ±Rp1.000 = Rp10.000 (20%)</td><td class="n">Rp40.000</td></tr>
+    <tr><td>TikTok Shop, fashion, harga Rp1.000.000</td><td>9% Rp90.000 + komisi dinamis 8% (Rp80.000, kena batas jadi Rp60.000) + Rp1.250 + ±Rp1.000 = Rp152.250</td><td class="n">Rp847.750</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Cara menentukan harga jual supaya tetap untung</h2>
+<p>Banyak penjual menghitung untung dari selisih harga jual dan modal, lalu kaget karena 12–25% hilang jadi potongan. Hitung mundur dari target untungmu:</p>
+<p class="rumus">Harga jual = (modal + biaya per pesanan) ÷ (1 − persen potongan − target untung)</p>
+<p>Contoh: modal Rp30.000, jual di Shopee Kategori A (10% + Rp1.250), target untung 20% dari harga jual. Harga = (30.000 + 1.250) ÷ (1 − 0,10 − 0,20) = Rp44.643, dibulatkan ke atas menjadi <strong>Rp44.700</strong>. Pada harga itu potongannya Rp5.720, kamu menerima Rp38.980, dan untungnya Rp8.980 (20,1%).</p>
+<p>Rumus ini berlaku selama potongan belum kena batas maksimal. Untuk barang mahal yang kena batas (misalnya komisi dinamis TikTok Shop maks Rp60.000), kalkulator di atas sudah menghitungnya otomatis.</p>
+<h3>Tips menekan potongan</h3>
+<ul>
+  <li><strong>Dorong pembelian lebih dari satu barang per pesanan</strong> (paket atau bundling): biaya per pesanan seperti Rp1.250 terbagi ke lebih banyak barang.</li>
+  <li><strong>Hitung program opsional sebelum ikut.</strong> Gratis Ongkir XTRA bisa menambah potongan sampai 8%; pastikan kenaikan penjualan sepadan.</li>
+  <li><strong>Pasang harga berbeda per kanal.</strong> Harga di marketplace boleh lebih tinggi dari harga jual langsung karena ada potongan yang harus ditutup.</li>
+</ul>
+
+<h2>Pertanyaan yang sering diajukan</h2>
+<details><summary>Berapa biaya admin Shopee sekarang?</summary><p>Sejak 1 Januari 2026 biaya administrasi untuk toko Non-Star, Star, dan Star+ mengikuti kategori produk: Kategori A 10%, B 9,5%, C 6,75%, D 5,25%, E 4,25%, dan kategori khusus 2,5%, ditambah biaya proses pesanan Rp1.250 per pesanan selesai. Program opsional seperti Gratis Ongkir XTRA dan Promo XTRA+ menambah potongan kalau kamu ikut.</p></details>
+<details><summary>Berapa potongan biaya di TikTok Shop dan Tokopedia?</summary><p>Komisi platform non-mall 2,5–10% (kebanyakan 9–10%), komisi dinamis 3–8% dengan batas Rp60.000 per barang sejak 16 September 2026, biaya pemrosesan pesanan Rp1.250, dan biaya layanan logistik per pesanan (maks Rp5.055 di TikTok Shop, Rp10.110 di Tokopedia).</p></details>
+<details><summary>Biaya admin dihitung dari harga sebelum atau sesudah diskon?</summary><p>Umumnya dari harga barang setelah diskon atau voucher yang ditanggung penjual, dan tidak termasuk ongkos kirim. Isi kalkulator dengan harga yang benar-benar dibayar pembeli untuk barangnya.</p></details>
+<details><summary>Kenapa uang yang saya terima berbeda dengan hasil kalkulator?</summary><p>Tarif bisa berbeda karena kategori produk, jenis toko (Mall atau bukan), program yang kamu ikuti, rute pengiriman, promo khusus toko baru, atau pesanan yang diretur. Komisi dinamis TikTok Shop untuk pesanan yang sudah terkirim lalu diretur juga tidak dikembalikan. Cocokkan dengan rincian penghasilan pesanan di Seller Centre, lalu ubah angkanya lewat menu Ubah tarif.</p></details>
+<details><summary>Apa bedanya untung 20% dari harga jual dan dari modal?</summary><p>Kalkulator ini memakai margin, yaitu untung dibagi harga jual. Untung 20% dari harga jual Rp50.000 berarti Rp10.000. Kalau dihitung dari modal (markup), modal Rp40.000 ditambah 20% hanya menghasilkan Rp8.000. Untuk target yang sama, margin selalu memberi harga yang lebih tinggi daripada markup.</p></details>
+
+<section class="kartu" aria-label="Aplikasi Harga Jual">
+  <div class="app">
+    <img src="../icon.png" width="72" height="72" alt="Ikon aplikasi Harga Jual">
+    <div>
+      <h2 style="margin:0 0 4px;font-size:1.15rem">Belum tahu modal per barang? Pakai aplikasi Harga Jual</h2>
+      <p style="margin:0">Hitung HPP dari resep dan harga bahan, lalu harga untuk jual langsung, ojek online, reseller, dan marketplace sekaligus. Ada titik impas (BEP) dan daftar harga yang bisa dibagikan ke WhatsApp. Aplikasi Android, offline, tanpa login, tanpa iklan.</p>
+    </div>
+  </div>
+  <div class="aksi"><a class="tombol" href="https://play.google.com/store/apps/details?id=com.neimasilk.hargajual&amp;utm_source=web&amp;utm_medium=kalkulator&amp;utm_campaign=kalkulator-biaya-admin">Buka di Google Play</a></div>
+</section>
+
+<h2>Sumber tarif</h2>
+<p>Marketplace hanya memuat tabel tarif lengkap di dalam Seller Centre, jadi angka di halaman ini mengikuti pemberitaan berikut. Tarif bisa berubah sewaktu-waktu.</p>
+<ul>
+  <li>Biaya administrasi Shopee per kategori 2026: <a href="https://www.metrotvnews.com/read/NxGCP3en-shopee-kerek-biaya-admin-mulai-2026-segini-nominalnya" rel="nofollow">Metro TV News</a>, <a href="https://katadata.co.id/amp/digital/e-commerce/6937d0df005bd/biaya-admin-seller-shopee-berubah-mulai-januari-2026-ada-tambahan-biaya-baru/" rel="nofollow">Katadata</a>.</li>
+  <li>Komisi dinamis TikTok Shop dan Tokopedia maks Rp60.000 per barang: <a href="https://katadata.co.id/digital/e-commerce/6aab834bb86d3/biaya-admin-tiktok-shop-tokopedia-turun-jadi-maksimal-rp60-ribu-ini-hitungannya" rel="nofollow">Katadata</a>.</li>
+  <li>Penyesuaian biaya TikTok Shop dan Tokopedia Mei 2026: <a href="https://katadata.co.id/digital/e-commerce/6a0a8ae3741b3/tiktok-shop-tokopedia-sesuaikan-biaya-admin-seller-per-18-mei-ada-yang-naik" rel="nofollow">Katadata</a>.</li>
+  <li>Biaya layanan Shopee dan Gratis Ongkir XTRA 2026: <a href="https://www.cnnindonesia.com/ekonomi/20260507165414-92-1356232/pemerintah-ogah-atur-tarif-admin-shopee-cs-meski-dikeluhkan-seller" rel="nofollow">CNN Indonesia</a>.</li>
+</ul>
+</main>
+<footer><div class="wrap">Kalkulator ini alat bantu hitung, bukan nasihat keuangan, dan tidak berafiliasi dengan Shopee, TikTok Shop, maupun Tokopedia. Pastikan tarif dengan Seller Centre masing-masing. · <a href="../privacy.html">Kebijakan privasi</a></div></footer>
+
+<script src="../assets/mp.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.Mp;
+  var $ = function (id) { return document.getElementById(id); };
+  var BAWAAN = M.semua();
+  var data = M.semua();
+  var aktif = 0;
+  $('dicek').textContent = M.DICEK;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function angkaId(n) { return String(n).replace('.', ','); }
+
+  // Pilihan marketplace
+  $('mp').innerHTML = data.map(function (m, i) {
+    return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === aktif) + '">' + esc(m.nama) + '</button>';
+  }).join('');
+  $('mp').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    aktif = Number(b.dataset.i);
+    [].forEach.call($('mp').children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    tampilkanPilihan(); hitung();
+  });
+
+  $('kategori').addEventListener('change', function () {
+    data[aktif] = M.pilihKategori(data[aktif], Number(this.value));
+    tampilkanTarif(); hitung();
+  });
+
+  $('program').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = data[aktif].komponen[Number(b.dataset.k)];
+    k.aktif = !k.aktif;
+    tampilkanPilihan(); hitung();
+  });
+
+  $('reset').addEventListener('click', function () {
+    data[aktif] = M.pilihKategori(M.salin(BAWAAN[aktif]), data[aktif].kategoriDipilih);
+    tampilkanPilihan(); hitung();
+  });
+
+  function tampilkanPilihan() {
+    var m = data[aktif];
+    $('kategori').innerHTML = m.kategori.map(function (k, i) {
+      return '<option value="' + i + '"' + (i === m.kategoriDipilih ? ' selected' : '') + '>' + esc(k.nama) + ' (' + angkaId(k.persen) + '%)</option>';
+    }).join('');
+    var opsional = [];
+    m.komponen.forEach(function (k, i) { if (k.opsional) opsional.push('<button type="button" data-k="' + i + '" aria-pressed="' + k.aktif + '">' + esc(k.nama) + '</button>'); });
+    $('blokProgram').hidden = opsional.length === 0;
+    $('program').innerHTML = opsional.join('');
+    $('namaUbah').textContent = m.nama;
+    tampilkanTarif();
+  }
+
+  // Isian tarif per komponen. Jenis isian (persen, batas, per pesanan) mengikuti tarif bawaan.
+  function tampilkanTarif() {
+    var m = data[aktif], b = BAWAAN[aktif];
+    $('tarif').innerHTML = m.komponen.map(function (k, i) {
+      var asal = b.komponen[i] || k, isian = '';
+      if (asal.persen > 0) isian += '<label>Persen dari harga<input type="text" inputmode="decimal" data-k="' + i + '" data-f="persen" value="' + angkaId(k.persen) + '"></label>';
+      if (asal.maksPerItem > 0) isian += '<label>Maks per barang (Rp)<input type="text" inputmode="numeric" data-k="' + i + '" data-f="maksPerItem" value="' + M.rupiah(k.maksPerItem).slice(2) + '"></label>';
+      if (asal.perPesanan > 0) isian += '<label>Per pesanan (Rp)<input type="text" inputmode="numeric" data-k="' + i + '" data-f="perPesanan" value="' + M.rupiah(k.perPesanan).slice(2) + '"></label>';
+      return '<div class="komp"><label class="judul"><input type="checkbox" data-k="' + i + '" data-f="aktif"' + (k.aktif ? ' checked' : '') + '>' + esc(k.nama) + '</label>' +
+        '<div class="ket">' + esc(k.keterangan) + '</div><div class="isian">' + isian + '</div></div>';
+    }).join('');
+  }
+
+  $('tarif').addEventListener('input', function (e) {
+    var el = e.target, f = el.dataset.f; if (!f) return;
+    var k = data[aktif].komponen[Number(el.dataset.k)];
+    if (f === 'aktif') { k.aktif = el.checked; tampilkanProgramSaja(); }
+    else if (f === 'persen') { var p = M.parseAngka(el.value); k.persen = p === null ? 0 : Math.min(p, 100); }
+    else { var n = M.parseRupiah(el.value); el.value = n === null ? '' : M.rupiah(n).slice(2); k[f] = n || 0; }
+    hitung();
+  });
+  function tampilkanProgramSaja() {
+    [].forEach.call($('program').children, function (b) { b.setAttribute('aria-pressed', String(data[aktif].komponen[Number(b.dataset.k)].aktif)); });
+  }
+
+  ['harga', 'modal', 'barang'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      var n = M.parseRupiah(this.value);
+      this.value = n === null ? '' : (id === 'barang' ? String(n) : M.rupiah(n).slice(2));
+      hitung();
+    });
+  });
+  $('margin').addEventListener('input', hitung);
+  $('pembulatan').addEventListener('change', hitung);
+
+  function baris(a, b, kelas) { return '<div class="baris' + (kelas ? ' ' + kelas : '') + '"><span>' + a + '</span><span>' + b + '</span></div>'; }
+
+  function rincianKomp(m, p, n) {
+    var k = m.komponen.filter(function (x) { return x.id === p.id; })[0], bagian = [];
+    if (k.persen > 0) bagian.push(angkaId(k.persen) + '%' + (k.maksPerItem > 0 ? ', maks ' + M.rupiah(k.maksPerItem) : ''));
+    if (k.perPesanan > 0) bagian.push(M.rupiah(k.perPesanan) + ' per pesanan' + (n > 1 ? ' ÷ ' + n + ' barang' : ''));
+    return bagian.join(' + ');
+  }
+
+  function masukan() {
+    var margin = M.parseAngka($('margin').value);
+    return {
+      harga: M.parseRupiah($('harga').value) || 0,
+      hpp: M.parseRupiah($('modal').value) || 0,
+      margin: margin === null ? 0 : Math.min(margin, 99),
+      bulat: Number($('pembulatan').value),
+      n: Math.max(1, M.parseRupiah($('barang').value) || 1),
+    };
+  }
+
+  function hitung() {
+    var x = masukan(), m = data[aktif], el = $('hasil'), html = '', teksWa = '';
+    if (!x.harga && !x.hpp) {
+      el.innerHTML = '<p class="petunjuk" style="margin:0">Isi harga jual untuk melihat potongan dan uang yang kamu terima. Isi modal juga untuk melihat laba dan harga jual minimal.</p>';
+      banding(x);
+      return;
+    }
+    if (x.harga) {
+      var r = M.pada(m, x.hpp, x.harga, x.n);
+      html += '<div style="font-weight:600">Uang yang kamu terima per barang di ' + esc(m.nama) + '</div>' +
+        '<div class="angka">' + M.rupiah(r.diterima) + '</div>' +
+        baris('Harga jual', M.rupiah(r.harga));
+      r.potongan.forEach(function (p) {
+        html += baris(esc(p.nama) + (p.dibatasi ? '<span class="tag">kena batas</span>' : '') + '<small>' + rincianKomp(m, p, x.n) + '</small>', '−' + M.rupiah(p.nilai));
+      });
+      html += baris('Total potongan (' + M.persen(r.potonganPersen) + ' dari harga)', '−' + M.rupiah(r.totalPotongan), 'total');
+      if (x.hpp) {
+        html += baris('Modal (HPP)', '−' + M.rupiah(x.hpp)) +
+          baris('Laba bersih per barang (' + M.persen(r.marginPersen) + ' dari harga)', '<span class="' + (r.laba < 0 ? 'minus' : '') + '">' + M.rupiah(r.laba) + '</span>', 'total');
+        if (r.laba < 0) html += '<p class="minus" style="margin:8px 0 0;font-weight:600">Rugi di harga ini. Lihat harga minimal di bawah.</p>';
+      }
+      teksWa = 'Jual ' + M.rupiah(r.harga) + ' di ' + m.nama + ': potongan ' + M.rupiah(r.totalPotongan) + ' (' + M.persen(r.potonganPersen) + '), diterima ' + M.rupiah(r.diterima) +
+        (x.hpp ? ', laba ' + M.rupiah(r.laba) + ' (' + M.persen(r.marginPersen) + ')' : '') + '.';
+    }
+    if (x.hpp) {
+      var min = M.hargaMinimal(m, x.hpp, x.margin, x.bulat, x.n);
+      var impas = M.hargaMinimal(m, x.hpp, 0, x.bulat, x.n);
+      html += '<div class="' + (x.harga ? 'pisah' : '') + '"><div style="font-weight:600">Harga jual minimal di ' + esc(m.nama) + ' supaya untung ' + M.persen(x.margin) + '</div>';
+      if (min.valid) {
+        html += '<div class="angka' + (x.harga ? ' kecil' : '') + '">' + M.rupiah(min.harga) + '</div>' +
+          baris('Potongan pada harga itu', '−' + M.rupiah(min.totalPotongan)) +
+          baris('Uang diterima', M.rupiah(min.diterima)) +
+          baris('Laba (' + M.persen(min.marginPersen) + ')', M.rupiah(min.laba)) +
+          baris('Harga impas (tanpa untung)', impas.valid ? M.rupiah(impas.harga) : '–');
+        teksWa += ' Modal ' + M.rupiah(x.hpp) + ': harga minimal untung ' + M.persen(x.margin) + ' = ' + M.rupiah(min.harga) + '.';
+      } else {
+        html += '<p class="minus" style="font-weight:600">Target untung ' + M.persen(x.margin) + ' tidak bisa dicapai karena ditambah persen potongan sudah 100% atau lebih. Turunkan target untung.</p>';
+      }
+      html += '</div>';
+    }
+    if (teksWa) html += '<div class="aksi"><a class="tombol garis" id="wa" target="_blank" rel="noopener">Kirim hasil ke WhatsApp</a></div>';
+    el.innerHTML = html;
+    if (teksWa) $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(teksWa + ' Dihitung dengan ' + location.origin + location.pathname);
+    banding(x);
+  }
+
+  function banding(x) {
+    var t = $('banding');
+    if (!x.harga && !x.hpp) { t.innerHTML = ''; $('ketBanding').hidden = false; $('ketKategori').hidden = true; return; }
+    $('ketBanding').hidden = true;
+    var kepala = '<tr><th>Marketplace</th>' + (x.harga ? '<th class="n">Potongan</th><th class="n">Diterima</th>' + (x.hpp ? '<th class="n">Laba</th>' : '') : '') +
+      (x.hpp ? '<th class="n">Harga min. untung ' + M.persen(x.margin) + '</th>' : '') + '</tr>';
+    var isi = data.map(function (m) {
+      var kat = m.kategori[m.kategoriDipilih], sel = '<td><strong>' + esc(m.nama) + '</strong><br><span class="bantu">' + esc(kat ? kat.nama : '') + '</span></td>';
+      if (x.harga) {
+        var r = M.pada(m, x.hpp, x.harga, x.n);
+        sel += '<td class="n">' + M.rupiah(r.totalPotongan) + '<br><span class="bantu">' + M.persen(r.potonganPersen) + '</span></td><td class="n">' + M.rupiah(r.diterima) + '</td>';
+        if (x.hpp) sel += '<td class="n' + (r.laba < 0 ? ' minus' : '') + '">' + M.rupiah(r.laba) + '</td>';
+      }
+      if (x.hpp) { var h = M.hargaMinimal(m, x.hpp, x.margin, x.bulat, x.n); sel += '<td class="n">' + (h.valid ? M.rupiah(h.harga) : '–') + '</td>'; }
+      return '<tr>' + sel + '</tr>';
+    }).join('');
+    t.innerHTML = '<thead>' + kepala + '</thead><tbody>' + isi + '</tbody>';
+    $('ketKategori').hidden = false;
+  }
+
+  tampilkanPilihan();
+  hitung();
+})();
+</script>
+</body>
+</html>
