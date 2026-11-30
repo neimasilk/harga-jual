@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator HPP Makanan &amp; Minuman: Hitung Modal per Porsi dan Harga Jual</title>
+<meta name="description" content="Hitung HPP per porsi dari resep: harga bahan, susut, tenaga kerja, kemasan, dan overhead, lalu harga jual supaya untung untuk jual langsung, ojek online, Shopee, dan TikTok Shop. Gratis, tanpa login.">
+<link rel="canonical" href="https://neimasilk.github.io/harga-jual/kalkulator-hpp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalkulator HPP Makanan &amp; Minuman">
+<meta property="og:description" content="Modal per porsi dari resep, lalu harga jual supaya untung di setiap kanal penjualan.">
+<meta property="og:url" content="https://neimasilk.github.io/harga-jual/kalkulator-hpp/">
+<meta property="og:image" content="https://neimasilk.github.io/harga-jual/icon.png">
+<meta name="theme-color" content="#15803d">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--hijau:#15803d;--hijau-tua:#166534;--hijau-muda:#effaf3;--teks:#111827;--abu:#4b5563;--garis:#e5e7eb;--merah:#b91c1c;--latar:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--latar)}
+a{color:var(--hijau-tua)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{background:#fff;border-bottom:1px solid var(--garis)}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+header.top img{border-radius:9px}
+header.top a{font-weight:600;text-decoration:none;color:var(--teks)}
+h1{font-size:1.85rem;line-height:1.25;margin:28px 0 8px}
+h2{font-size:1.3rem;margin:36px 0 10px;line-height:1.3}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.lead{color:var(--abu);margin:0 0 20px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:20px;margin:16px 0}
+label,.label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+.bantu{font-weight:400;color:var(--abu);font-size:.86rem}
+input[type=text],select{width:100%;font:inherit;padding:10px 11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--teks)}
+input:focus,select:focus{outline:2px solid var(--hijau);outline-offset:1px;border-color:var(--hijau)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.tiga{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+.tiga>div{display:flex;flex-direction:column;justify-content:flex-end}
+@media (max-width:520px){.dua,.tiga{grid-template-columns:1fr}h1{font-size:1.55rem}}
+.kepala{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kepala h2{margin:0;font-size:1.1rem}
+.bahan{border:1px solid var(--garis);border-radius:12px;padding:12px;margin:12px 0;background:#fcfdfc}
+.bahan .r1{display:flex;gap:8px;align-items:center}
+.bahan .r1 input{flex:1}
+.hapus{font:inherit;border:1px solid #cbd5e1;background:#fff;border-radius:10px;width:42px;height:42px;cursor:pointer;color:var(--abu);flex:none}
+.bahan .r2{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:10px}
+.bahan .r2 label{margin:0;font-weight:400;font-size:.85rem;color:var(--abu)}
+.gabung{display:flex;gap:6px;margin-top:2px}
+.gabung input{flex:1;min-width:0}
+.gabung select{flex:0 0 46%;width:46%}
+.bahan .biaya{margin-top:8px;font-size:.9rem;color:var(--abu);text-align:right}
+.bahan .biaya strong{color:var(--teks);font-variant-numeric:tabular-nums}
+.bahan .salah{color:var(--merah);font-weight:600}
+@media (max-width:520px){.bahan .r2{grid-template-columns:1fr}}
+.hasil{border-color:#bbe5c8;background:var(--hijau-muda)}
+.hasil .angka{font-size:2.1rem;font-weight:700;color:var(--hijau);line-height:1.2;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.baris{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #cfead8;font-size:.95rem}
+.baris span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.baris.total{font-weight:700}
+.petunjuk{color:var(--abu)}
+.minus{color:var(--merah)}
+.aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tombol{display:inline-block;font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:var(--hijau);color:#fff;text-decoration:none;cursor:pointer}
+.tombol.garis{background:#fff;color:var(--hijau-tua);border:1px solid var(--hijau)}
+.tombol.kecil{padding:7px 12px;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--garis);vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hasil table{background:transparent}
+.hasil th{background:#dcf3e4}
+.hasil td,.hasil th{border-bottom-color:#cfead8}
+.gulir{overflow-x:auto}
+.rumus{background:#fff;border-left:4px solid var(--hijau);padding:10px 14px;border-radius:6px;font-weight:600}
+details{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}
+.app{display:flex;gap:16px;align-items:center}
+.app img{border-radius:18px;flex:none}
+footer{color:var(--abu);font-size:.88rem;border-top:1px solid var(--garis);margin-top:40px;padding:20px 0 40px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Kalkulator HPP","url":"https://neimasilk.github.io/harga-jual/kalkulator-hpp/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"description":"Hitung HPP per porsi dari resep dan harga jual supaya untung untuk jual langsung, ojek online, dan marketplace."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Bagaimana cara menghitung HPP makanan per porsi?","acceptedAnswer":{"@type":"Answer","text":"Jumlahkan biaya semua bahan untuk satu resep (harga beli dibagi isi kemasan, dikali jumlah yang dipakai), tambahkan susut dan upah tenaga kerja per resep, lalu bagi dengan jumlah porsi yang dihasilkan. Tambahkan biaya kemasan dan overhead (gas, listrik) per porsi. Hasilnya HPP per porsi."}},
+{"@type":"Question","name":"Bagaimana menentukan harga jual dari HPP?","acceptedAnswer":{"@type":"Answer","text":"Kalau ingin untung sebesar persentase tertentu dari harga jual, pakai rumus harga jual = HPP ÷ (1 − target untung). Contoh HPP Rp10.563 dan target untung 40%: Rp10.563 ÷ 0,6 = Rp17.604, dibulatkan menjadi Rp18.000. Untuk ojek online atau marketplace, kurangi juga persen komisinya: harga = (HPP + biaya per pesanan) ÷ (1 − komisi − target untung)."}},
+{"@type":"Question","name":"Apa itu food cost dan berapa idealnya?","acceptedAnswer":{"@type":"Answer","text":"Food cost adalah biaya bahan baku dibagi harga jual. Banyak usaha kuliner memakai patokan sekitar 30–40%, tetapi angka yang tepat bergantung pada jenis usaha, biaya tenaga kerja, sewa, dan kemasan. Yang terpenting harga jual menutup seluruh HPP dan masih menyisakan untung."}},
+{"@type":"Question","name":"Apakah gaji dan sewa tempat masuk HPP?","acceptedAnswer":{"@type":"Answer","text":"Upah yang dibayar per produksi bisa dimasukkan sebagai tenaga kerja per resep. Biaya tetap bulanan seperti sewa tempat dan gaji bulanan lebih tepat dihitung lewat titik impas (BEP): berapa porsi yang harus terjual per bulan supaya laba per porsi menutup biaya tetap itu."}},
+{"@type":"Question","name":"Kenapa harga di ojek online harus lebih mahal?","acceptedAnswer":{"@type":"Answer","text":"Karena platform memotong komisi dari harga jual. Dengan HPP Rp10.563, komisi 20%, dan target untung 40%, harga di ojek online harus Rp10.563 ÷ (1 − 0,2 − 0,4) = Rp26.406, dibulatkan Rp26.500, jauh di atas harga jual langsung Rp18.000."}}
+]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="../icon.png" width="32" height="32" alt=""><a href="../">Harga Jual</a></div></header>
+<main class="wrap">
+<h1>Kalkulator HPP Makanan &amp; Minuman</h1>
+<p class="lead">Hitung HPP (harga pokok produksi) per porsi dari resep: harga bahan, susut, tenaga kerja, kemasan, dan overhead. Lalu lihat harga jual supaya tetap untung untuk jual langsung, ojek online, Shopee, dan TikTok Shop. Semua hitungan berjalan di browser kamu, tanpa login.</p>
+
+<section class="kartu" aria-label="Bahan resep">
+  <div class="kepala"><h2>Bahan untuk satu resep</h2><button type="button" class="tombol garis kecil" id="contoh">Isi contoh: es kopi susu</button></div>
+  <p class="bantu" style="margin:6px 0 0">Isi harga beli dan isi kemasan seperti di nota belanja, lalu berapa yang dipakai dalam satu resep. Satuan dihitung otomatis (kg ke gram, liter ke ml, lusin ke butir).</p>
+  <div id="daftarBahan"></div>
+  <button type="button" class="tombol garis kecil" id="tambah">+ Tambah bahan</button>
+</section>
+
+<section class="kartu" aria-label="Hasil dan biaya lain">
+  <div class="tiga">
+    <div><label for="nama">Nama produk <span class="bantu">(opsional)</span></label><input id="nama" type="text" placeholder="contoh: Es kopi susu" autocomplete="off"></div>
+    <div><label for="hasilResep">Satu resep jadi berapa porsi/pcs?</label><input id="hasilResep" type="text" inputmode="decimal" value="1" autocomplete="off"></div>
+    <div><label for="susut">Susut bahan (%) <span class="bantu">(terbuang, tumpah)</span></label><input id="susut" type="text" inputmode="decimal" value="0" autocomplete="off"></div>
+  </div>
+  <div class="tiga">
+    <div><label for="tenaga">Upah tenaga per resep <span class="bantu">(opsional)</span></label><input id="tenaga" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+    <div><label for="kemasan">Kemasan per porsi <span class="bantu">(cup, box, plastik)</span></label><input id="kemasan" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+    <div><label for="overhead">Overhead per porsi <span class="bantu">(gas, listrik, air)</span></label><input id="overhead" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+  </div>
+  <div class="tiga">
+    <div><label for="margin">Target untung <span class="bantu">(% dari harga jual)</span></label><input id="margin" type="text" inputmode="decimal" value="40" autocomplete="off"></div>
+    <div><label for="komisiOjol">Komisi ojek online (%) <span class="bantu">(lihat aplikasi mitra)</span></label><input id="komisiOjol" type="text" inputmode="decimal" value="20" autocomplete="off"></div>
+    <div><label for="pembulatan">Bulatkan harga ke atas</label>
+      <select id="pembulatan"><option value="0">Rp1 (tanpa)</option><option value="100">kelipatan Rp100</option><option value="500" selected>kelipatan Rp500</option><option value="1000">kelipatan Rp1.000</option></select></div>
+  </div>
+</section>
+
+<section class="kartu hasil" id="hasil" aria-live="polite"></section>
+
+<h2>Cara menghitung HPP makanan dan minuman</h2>
+<p>HPP (harga pokok produksi) adalah semua biaya untuk membuat satu porsi yang kamu jual. Untuk usaha kuliner rumahan, hitungannya cukup lima langkah:</p>
+<ol>
+  <li><strong>Biaya tiap bahan</strong> = harga beli ÷ isi kemasan × jumlah yang dipakai. Contoh: kopi bubuk Rp60.000 per 500 g, dipakai 150 g = Rp60.000 ÷ 500 × 150 = Rp18.000.</li>
+  <li><strong>Tambahkan susut</strong>, yaitu bahan yang terbuang, tumpah, atau menyusut saat dimasak (misalnya 5%).</li>
+  <li><strong>Tambahkan upah tenaga kerja</strong> untuk satu kali produksi kalau ada.</li>
+  <li><strong>Bagi dengan jumlah porsi</strong> yang dihasilkan resep itu.</li>
+  <li><strong>Tambahkan kemasan dan overhead per porsi</strong>, misalnya cup, sedotan, gas, dan listrik.</li>
+</ol>
+<p class="rumus">HPP per porsi = (total bahan × (1 + susut) + upah per resep) ÷ jumlah porsi + kemasan + overhead</p>
+
+<h3>Contoh: es kopi susu gula aren, 1 resep = 10 gelas</h3>
+<div class="gulir"><table>
+  <thead><tr><th>Bahan</th><th>Harga beli</th><th>Dipakai</th><th class="n">Biaya</th></tr></thead>
+  <tbody>
+    <tr><td>Kopi bubuk</td><td>Rp60.000 / 500 g</td><td>150 g</td><td class="n">Rp18.000</td></tr>
+    <tr><td>Susu UHT</td><td>Rp20.000 / 1 liter</td><td>1.500 ml</td><td class="n">Rp30.000</td></tr>
+    <tr><td>Gula aren cair</td><td>Rp35.000 / 1 liter</td><td>300 ml</td><td class="n">Rp10.500</td></tr>
+    <tr><td>Es batu</td><td>Rp10.000 / 5 kg</td><td>2 kg</td><td class="n">Rp4.000</td></tr>
+    <tr><td colspan="3"><strong>Total bahan</strong>, ditambah susut 5%</td><td class="n"><strong>Rp65.625</strong></td></tr>
+  </tbody>
+</table></div>
+<p>Ditambah upah Rp20.000 per resep, lalu dibagi 10 gelas: (Rp65.625 + Rp20.000) ÷ 10 = Rp8.563 per gelas. Ditambah cup dan sedotan Rp1.500 dan overhead Rp500, <strong>HPP = Rp10.563 per gelas</strong>. Tekan tombol "Isi contoh" di atas untuk melihat hitungan ini di kalkulator.</p>
+
+<h2>Menentukan harga jual dari HPP</h2>
+<p>Kalau target untungmu dihitung dari harga jual (margin), harga jual tidak cukup HPP ditambah persen. Pakai rumus:</p>
+<p class="rumus">Harga jual = HPP ÷ (1 − target untung)</p>
+<p>Dengan HPP Rp10.563 dan target untung 40%: Rp10.563 ÷ 0,6 = Rp17.604, dibulatkan <strong>Rp18.000</strong>. Kalau dijual lewat ojek online atau marketplace, platform memotong komisi dari harga jual, jadi komisinya ikut dikurangkan:</p>
+<p class="rumus">Harga jual = (HPP + biaya per pesanan) ÷ (1 − komisi − target untung)</p>
+<p>Dengan komisi ojek online 20%: Rp10.563 ÷ (1 − 0,2 − 0,4) = Rp26.406, dibulatkan <strong>Rp26.500</strong>. Untuk rincian biaya admin per kategori di Shopee, TikTok Shop, dan Tokopedia, pakai <a href="../kalkulator-biaya-admin/">kalkulator biaya admin marketplace</a>.</p>
+
+<h3>Margin atau markup?</h3>
+<p>Margin dihitung dari harga jual, markup dari modal. Untung 40% dari harga jual Rp18.000 berarti sekitar Rp7.200, sedangkan markup 40% dari HPP Rp10.563 hanya Rp4.225 dan harganya jadi Rp14.788. Kalkulator ini memakai margin, sama seperti aplikasi Harga Jual.</p>
+
+<h2>Pertanyaan yang sering diajukan</h2>
+<details><summary>Apa itu food cost dan berapa idealnya?</summary><p>Food cost adalah biaya bahan baku dibagi harga jual. Banyak usaha kuliner memakai patokan sekitar 30–40%, tetapi angka yang tepat bergantung pada jenis usaha, biaya tenaga kerja, sewa, dan kemasan. Yang terpenting harga jual menutup seluruh HPP dan masih menyisakan untung.</p></details>
+<details><summary>Apakah gaji dan sewa tempat masuk HPP?</summary><p>Upah yang dibayar per produksi bisa dimasukkan sebagai upah tenaga per resep. Biaya tetap bulanan seperti sewa tempat dan gaji bulanan lebih tepat dihitung lewat titik impas (BEP): berapa porsi yang harus terjual per bulan supaya laba per porsi menutup biaya tetap itu. Aplikasi Harga Jual menghitung BEP ini.</p></details>
+<details><summary>Bahan dibeli per kg tapi resep pakai sendok makan. Bagaimana?</summary><p>Sendok makan (sdm) dan sendok teh (sdt) adalah ukuran volume, sedangkan kg adalah berat, jadi tidak bisa dikonversi langsung karena tiap bahan punya berat jenis berbeda. Timbang sekali berapa gram satu sendok bahan itu, lalu isi resep dalam gram. Kalkulator akan memberi tanda kalau satuannya tidak cocok.</p></details>
+<details><summary>Kenapa harga di ojek online harus lebih mahal?</summary><p>Karena platform memotong komisi dari harga jual. Pada contoh di atas, harga jual langsung Rp18.000, tetapi di ojek online harus Rp26.500 supaya untungnya tetap 40% setelah komisi 20%.</p></details>
+<details><summary>Harga bahan naik. Apa yang harus diubah?</summary><p>Ubah harga beli bahan itu, lalu lihat HPP dan harga jual barunya. Di aplikasi Harga Jual, cukup ubah harga bahan sekali dan semua produk yang memakainya ikut dihitung ulang.</p></details>
+
+<section class="kartu" aria-label="Aplikasi Harga Jual">
+  <div class="app">
+    <img src="../icon.png" width="72" height="72" alt="Ikon aplikasi Harga Jual">
+    <div>
+      <h2 style="margin:0 0 4px;font-size:1.15rem">Simpan resep dan hitung ulang otomatis dengan aplikasi Harga Jual</h2>
+      <p style="margin:0">Simpan daftar bahan dan resep, pakai bahan setengah jadi (saus, adonan) di banyak resep, hitung titik impas (BEP), dan bagikan daftar harga ke WhatsApp. Ganti harga bahan sekali, semua produk ikut terhitung ulang. Aplikasi Android, offline, tanpa login, tanpa iklan.</p>
+    </div>
+  </div>
+  <div class="aksi"><a class="tombol" href="https://play.google.com/store/apps/details?id=com.neimasilk.hargajual&amp;utm_source=web&amp;utm_medium=kalkulator&amp;utm_campaign=kalkulator-hpp">Buka di Google Play</a></div>
+</section>
+</main>
+<footer><div class="wrap">Kalkulator ini alat bantu hitung, bukan nasihat keuangan, dan tidak berafiliasi dengan marketplace atau layanan ojek online mana pun. · <a href="../privacy.html">Kebijakan privasi</a></div></footer>
+
+<script src="../assets/hpp.js"></script>
+<script src="../assets/mp.js"></script>
+<script>
+(function () {
+  'use strict';
+  var H = window.Hpp, M = window.Mp;
+  var $ = function (id) { return document.getElementById(id); };
+  var MP = M.semua(); // Shopee Kategori A dan TikTok Shop kategori makanan & minuman, tanpa program opsional
+  var CONTOH = {
+    nama: 'Es kopi susu gula aren', hasil: '10', susut: '5', tenaga: '20.000', kemasan: '1.500', overhead: '500',
+    bahan: [
+      ['Kopi bubuk', '60.000', '500', 'g', '150', 'g'],
+      ['Susu UHT', '20.000', '1', 'L', '1500', 'ml'],
+      ['Gula aren cair', '35.000', '1', 'L', '300', 'ml'],
+      ['Es batu', '10.000', '5', 'kg', '2', 'kg'],
+    ],
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function opsiSatuan(fam, pilih) {
+    return H.SATUAN.filter(function (s) { return !fam || s.fam === fam; }).map(function (s) {
+      return '<option value="' + s.id + '"' + (s.id === pilih ? ' selected' : '') + '>' + s.label + '</option>';
+    }).join('');
+  }
+
+  var nomor = 0;
+  function tambahBahan(v) {
+    v = v || ['', '', '', 'kg', '', 'g'];
+    var id = 'b' + (++nomor), fam = H.satuan(v[3]).fam;
+    var div = document.createElement('div');
+    div.className = 'bahan';
+    div.innerHTML =
+      '<div class="r1"><input type="text" class="nm" aria-label="Nama bahan" placeholder="Nama bahan, contoh: tepung terigu" value="' + esc(v[0]) + '" autocomplete="off">' +
+      '<button type="button" class="hapus" aria-label="Hapus bahan">✕</button></div>' +
+      '<div class="r2">' +
+        '<label for="' + id + 'h">Harga beli satu kemasan (Rp)<input id="' + id + 'h" type="text" class="hg rp" inputmode="numeric" placeholder="contoh: 15.000" value="' + esc(v[1]) + '" autocomplete="off"></label>' +
+        '<label for="' + id + 'i">Isi kemasan<span class="gabung"><input id="' + id + 'i" type="text" class="isi" inputmode="decimal" placeholder="1" value="' + esc(v[2]) + '" autocomplete="off">' +
+          '<select class="sb" aria-label="Satuan kemasan">' + opsiSatuan(null, v[3]) + '</select></span></label>' +
+        '<label for="' + id + 'p">Dipakai dalam satu resep<span class="gabung"><input id="' + id + 'p" type="text" class="pk" inputmode="decimal" placeholder="0" value="' + esc(v[4]) + '" autocomplete="off">' +
+          '<select class="sp" aria-label="Satuan pemakaian">' + opsiSatuan(fam, v[5]) + '</select></span></label>' +
+      '</div><div class="biaya"></div>';
+    $('daftarBahan').appendChild(div);
+  }
+
+  function bacaBahan(div) {
+    return {
+      nama: div.querySelector('.nm').value.trim(),
+      harga: M.parseRupiah(div.querySelector('.hg').value) || 0,
+      isi: M.parseAngka(div.querySelector('.isi').value) || 0,
+      satuanBeli: div.querySelector('.sb').value,
+      pakai: M.parseAngka(div.querySelector('.pk').value) || 0,
+      satuanPakai: div.querySelector('.sp').value,
+    };
+  }
+
+  $('daftarBahan').addEventListener('input', function (e) {
+    var el = e.target, div = el.closest('.bahan');
+    if (el.classList.contains('rp')) { var n = M.parseRupiah(el.value); el.value = n === null ? '' : M.rupiah(n).slice(2); }
+    hitung();
+  });
+  $('daftarBahan').addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.classList.contains('sb')) {
+      // Satuan pemakaian mengikuti keluarga satuan kemasan (berat, volume, atau jumlah)
+      var sp = el.closest('.bahan').querySelector('.sp'), fam = H.satuan(el.value).fam;
+      if (!H.cocok(el.value, sp.value)) sp.innerHTML = opsiSatuan(fam, fam === 'massa' ? 'g' : fam === 'volume' ? 'ml' : el.value);
+    }
+    hitung();
+  });
+  $('daftarBahan').addEventListener('click', function (e) {
+    var b = e.target.closest('.hapus'); if (!b) return;
+    b.closest('.bahan').remove();
+    if (!$('daftarBahan').children.length) tambahBahan();
+    hitung();
+  });
+  $('tambah').addEventListener('click', function () { tambahBahan(); hitung(); $('daftarBahan').lastChild.querySelector('.nm').focus(); });
+  $('contoh').addEventListener('click', function () {
+    $('daftarBahan').innerHTML = '';
+    CONTOH.bahan.forEach(tambahBahan);
+    $('nama').value = CONTOH.nama; $('hasilResep').value = CONTOH.hasil; $('susut').value = CONTOH.susut;
+    $('tenaga').value = CONTOH.tenaga; $('kemasan').value = CONTOH.kemasan; $('overhead').value = CONTOH.overhead;
+    hitung();
+    $('hasil').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  ['tenaga', 'kemasan', 'overhead'].forEach(function (id) {
+    $(id).addEventListener('input', function () { var n = M.parseRupiah(this.value); this.value = n === null ? '' : M.rupiah(n).slice(2); hitung(); });
+  });
+  ['nama', 'hasilResep', 'susut', 'margin', 'komisiOjol'].forEach(function (id) { $(id).addEventListener('input', hitung); });
+  $('pembulatan').addEventListener('change', hitung);
+
+  function baris(a, b, kelas) { return '<div class="baris' + (kelas ? ' ' + kelas : '') + '"><span>' + a + '</span><span>' + b + '</span></div>'; }
+
+  function hitung() {
+    var divs = [].slice.call($('daftarBahan').children);
+    var bahan = divs.map(bacaBahan);
+    divs.forEach(function (div, i) {
+      var b = bahan[i], v = H.biayaBahan(b), el = div.querySelector('.biaya');
+      if (v === null) el.innerHTML = '<span class="salah">Satuan pemakaian tidak cocok dengan satuan kemasan.</span>';
+      else el.innerHTML = b.harga && b.isi && b.pakai ? 'Biaya di resep: <strong>' + M.rupiah(v) + '</strong>' : '';
+    });
+    var hasil = M.parseAngka($('hasilResep').value) || 1;
+    var r = {
+      bahan: bahan.filter(function (b) { return b.harga && b.isi && b.pakai; }),
+      hasil: hasil, susut: M.parseAngka($('susut').value) || 0,
+      tenaga: M.parseRupiah($('tenaga').value) || 0, kemasan: M.parseRupiah($('kemasan').value) || 0,
+      overhead: M.parseRupiah($('overhead').value) || 0,
+    };
+    var h = H.hitungHpp(r), el = $('hasil');
+    if (!(h.hppPerUnit > 0)) {
+      el.innerHTML = '<p class="petunjuk" style="margin:0">Isi minimal satu bahan (harga beli, isi kemasan, dan jumlah dipakai) untuk melihat HPP per porsi. Atau tekan "Isi contoh" untuk melihat cara kerjanya.</p>';
+      return;
+    }
+    var margin = Math.min(M.parseAngka($('margin').value) || 0, 99);
+    var komisi = Math.min(M.parseAngka($('komisiOjol').value) || 0, 100);
+    var bulat = Number($('pembulatan').value), nama = $('nama').value.trim();
+
+    var html = '<div style="font-weight:600">HPP per porsi' + (nama ? ' ' + esc(nama) : '') + '</div>' +
+      '<div class="angka">' + M.rupiah(h.hppPerUnit) + '</div>' +
+      baris('Bahan per resep' + (r.susut ? ' (termasuk susut ' + M.persen(r.susut) + ')' : ''), M.rupiah(h.biayaBahanBatch));
+    if (h.tenagaBatch) html += baris('Upah tenaga per resep', M.rupiah(h.tenagaBatch));
+    if (hasil !== 1) html += baris('Dibagi ' + String(hasil).replace('.', ',') + ' porsi', M.rupiah(h.perUnitProduksi) + ' / porsi');
+    if (h.kemasan) html += baris('Kemasan per porsi', M.rupiah(h.kemasan));
+    if (h.overhead) html += baris('Overhead per porsi', M.rupiah(h.overhead));
+    html += baris('HPP per porsi', M.rupiah(h.hppPerUnit), 'total');
+
+    var kanal = [
+      { nama: 'Jual langsung', r: H.hargaUntukKanal(h.hppPerUnit, { komisiPersen: 0, biayaTetap: 0 }, margin, bulat) },
+      { nama: 'Ojek online (komisi ' + M.persen(komisi) + ')', r: H.hargaUntukKanal(h.hppPerUnit, { komisiPersen: komisi, biayaTetap: 0 }, margin, bulat) },
+    ].concat(MP.slice(0, 2).map(function (m) {
+      var x = M.hargaMinimal(m, h.hppPerUnit, margin, bulat, 1);
+      return { nama: m.nama + ' <span class="bantu">(' + esc(m.kategori[m.kategoriDipilih].nama.split(':')[0].split(',')[0]) + ')</span>', r: { harga: x.harga, laba: x.laba, marginPersen: x.marginPersen, valid: x.valid } };
+    }));
+    html += '<h3 style="margin:20px 0 8px">Harga jual supaya untung ' + M.persen(margin) + '</h3><div class="gulir"><table><thead><tr><th>Kanal</th><th class="n">Harga jual</th><th class="n">Untung</th></tr></thead><tbody>' +
+      kanal.map(function (k) {
+        return '<tr><td>' + k.nama + '</td>' + (k.r.valid
+          ? '<td class="n"><strong>' + M.rupiah(k.r.harga) + '</strong></td><td class="n">' + M.rupiah(k.r.laba) + '<br><span class="bantu">' + M.persen(k.r.marginPersen) + '</span></td>'
+          : '<td class="n minus" colspan="2">komisi + target ≥ 100%</td>') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+    var langsung = kanal[0].r;
+    if (langsung.valid && h.bahanPerUnit > 0) {
+      html += '<p class="bantu" style="margin:10px 0 0">Food cost (bahan ÷ harga jual langsung): <strong>' + M.persen(h.bahanPerUnit / langsung.harga * 100) + '</strong>. Shopee dan TikTok Shop memakai tarif kategori bawaan tanpa program opsional; atur rinciannya di <a href="../kalkulator-biaya-admin/">kalkulator biaya admin</a>.</p>';
+    }
+    var teks = 'HPP ' + (nama || 'produk') + ': ' + M.rupiah(h.hppPerUnit) + ' per porsi. Harga jual (untung ' + M.persen(margin) + '): ' +
+      kanal.filter(function (k) { return k.r.valid; }).map(function (k) { return k.nama.replace(/ <span.*$/, '') + ' ' + M.rupiah(k.r.harga); }).join(', ') + '.';
+    html += '<div class="aksi"><a class="tombol garis" id="wa" target="_blank" rel="noopener">Kirim hasil ke WhatsApp</a></div>';
+    el.innerHTML = html;
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(teks + ' Dihitung dengan ' + location.origin + location.pathname);
+  }
+
+  tambahBahan(); tambahBahan();
+  hitung();
+})();
+</script>
+</body>
+</html>

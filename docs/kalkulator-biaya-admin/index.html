@@ -37,6 +37,7 @@ input:focus,select:focus{outline:2px solid var(--hijau);outline-offset:1px;borde
 .pilih button{font:inherit;font-size:.92rem;padding:8px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:var(--teks);cursor:pointer}
 .pilih button[aria-pressed=true]{background:var(--hijau);border-color:var(--hijau);color:#fff}
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.dua>div{display:flex;flex-direction:column;justify-content:flex-end}
 @media (max-width:520px){.dua{grid-template-columns:1fr}h1{font-size:1.55rem}}
 .hasil{border-color:#bbe5c8;background:var(--hijau-muda)}
 .hasil .angka{font-size:2.1rem;font-weight:700;color:var(--hijau);line-height:1.2;margin:4px 0 12px;font-variant-numeric:tabular-nums}
@@ -178,7 +179,7 @@ footer{color:var(--abu);font-size:.88rem;border-top:1px solid var(--garis);margi
 </table></div>
 
 <h2>Cara menentukan harga jual supaya tetap untung</h2>
-<p>Banyak penjual menghitung untung dari selisih harga jual dan modal, lalu kaget karena 12–25% hilang jadi potongan. Hitung mundur dari target untungmu:</p>
+<p>Banyak penjual menghitung untung dari selisih harga jual dan modal, lalu kaget karena 12–25% hilang jadi potongan. Hitung mundur dari target untungmu. (Belum tahu modal per barang? Hitung dulu dengan <a href="../kalkulator-hpp/">kalkulator HPP</a>.)</p>
 <p class="rumus">Harga jual = (modal + biaya per pesanan) ÷ (1 − persen potongan − target untung)</p>
 <p>Contoh: modal Rp30.000, jual di Shopee Kategori A (10% + Rp1.250), target untung 20% dari harga jual. Harga = (30.000 + 1.250) ÷ (1 − 0,10 − 0,20) = Rp44.643, dibulatkan ke atas menjadi <strong>Rp44.700</strong>. Pada harga itu potongannya Rp5.720, kamu menerima Rp38.980, dan untungnya Rp8.980 (20,1%).</p>
 <p>Rumus ini berlaku selama potongan belum kena batas maksimal. Untuk barang mahal yang kena batas (misalnya komisi dinamis TikTok Shop maks Rp60.000), kalkulator di atas sudah menghitungnya otomatis.</p>
